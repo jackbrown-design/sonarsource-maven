@@ -8,13 +8,11 @@ public class Calculator {
     }
 
     public int divide(int a, int b) {
-        int unused = 42; // code smell: unused local variable
         try {
             return a / b;
         } catch (ArithmeticException e) {
-            // code smell: empty catch block
+            return 0; // fixed: no unused variable and no empty catch block any more
         }
-        return 0;
     }
 
     /** Security hotspot / vulnerability demo: query built by string concatenation. */
