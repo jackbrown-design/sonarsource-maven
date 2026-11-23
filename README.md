@@ -1,4 +1,4 @@
-# sonarcloud-maven
+# sonarsource-maven
 
 Minimal Maven project for demoing a SonarQube Cloud scan. `Calculator` has deliberate issues (unused variable, empty catch, string-built SQL) and an untested method, so the scan has findings and a coverage gap to show.
 
