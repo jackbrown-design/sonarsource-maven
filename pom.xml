@@ -11,6 +11,9 @@
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <sonar.organization>jackbrown-design</sonar.organization>
+    <sonar.scanner.sonarcloudUrl>https://us-sc-staging.io</sonar.scanner.sonarcloudUrl>
+    <sonar.scanner.apiBaseUrl>https://api.us-sc-staging.io</sonar.scanner.apiBaseUrl>
   </properties>
 
   <dependencies>
