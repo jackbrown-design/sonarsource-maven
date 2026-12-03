@@ -14,6 +14,16 @@ class CalculatorTest {
     }
 
     @Test
+    void multipliesNumbers() {
+        assertEquals(6, calc.multiply(2, 3));
+    }
+
+    @Test
+    void multiplyByZeroReturnsZero() {
+        assertEquals(0, calc.multiply(5, 0));
+    }
+
+    @Test
     void dividesNumbers() {
         assertEquals(2, calc.divide(6, 3));
     }
