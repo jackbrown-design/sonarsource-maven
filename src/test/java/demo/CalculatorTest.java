@@ -14,6 +14,13 @@ class CalculatorTest {
     }
 
     @Test
+    void negatesNumbers() {
+        assertEquals(-4, calc.negate(4));
+        assertEquals(4, calc.negate(-4));
+        assertEquals(0, calc.negate(0));
+    }
+
+    @Test
     void dividesNumbers() {
         assertEquals(2, calc.divide(6, 3));
     }
