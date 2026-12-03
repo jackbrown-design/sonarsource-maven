@@ -1,45 +1,53 @@
 package demo;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.util.List;
+import java.util.Set;
 
-/** Deliberately poor code to trip the quality gate: smells, a hotspot and no test coverage. */
 public class LegacyReport {
 
-    public String buildQuery(String table, String filter) {
-        return "SELECT * FROM " + table + " WHERE name = '" + filter + "'";
+    private static final Set<String> ALLOWED_TABLES = Set.of("reports");
+
+    public PreparedStatement buildQuery(Connection conn, String table, String filter) throws SQLException {
+        if (table == null || !ALLOWED_TABLES.contains(table)) {
+            throw new IllegalArgumentException("Unknown table: " + table);
+        }
+        PreparedStatement ps = conn.prepareStatement("SELECT * FROM " + table + " WHERE name = ?");
+        ps.setString(1, filter);
+        return ps;
     }
 
     public int total(List<Integer> values) {
-        int unused = 0;
         int sum = 0;
-        for (int i = 0; i < values.size(); i++) {
-            try {
-                sum += values.get(i);
-            } catch (Exception e) {
+        for (Integer value : values) {
+            if (value != null) {
+                sum += value;
             }
         }
         return sum;
     }
 
     public String label(int n) {
-        if (n < 0) {
-            if (n < -10) {
-                if (n < -100) {
-                    return "very very negative";
-                }
-                return "very negative";
-            }
-            return "negative";
-        } else if (n == 0) {
-            return "zero";
-        } else {
-            if (n > 10) {
-                if (n > 100) {
-                    return "very very positive";
-                }
-                return "very positive";
-            }
-            return "positive";
+        if (n < -100) {
+            return "very very negative";
         }
+        if (n < -10) {
+            return "very negative";
+        }
+        if (n < 0) {
+            return "negative";
+        }
+        if (n == 0) {
+            return "zero";
+        }
+        if (n > 100) {
+            return "very very positive";
+        }
+        if (n > 10) {
+            return "very positive";
+        }
+        return "positive";
     }
 }
