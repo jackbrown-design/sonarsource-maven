@@ -7,6 +7,10 @@ public class Calculator {
         return a + b;
     }
 
+    public int negate(int a) {
+        return -a;
+    }
+
     public int divide(int a, int b) {
         try {
             return a / b;
